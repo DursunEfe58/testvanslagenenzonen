@@ -1,0 +1,15 @@
+{
+  "source": "https://mixkit.co/free-stock-video/empty-cargo-ship-waiting-at-the-port-4209/",
+  "download": "https://assets.mixkit.co/videos/4209/4209-720.mp4",
+  "license": "Mixkit Stock Video Free License",
+  "license_url": "https://mixkit.co/license/#videoFree",
+  "role": "Stock footage of a commercial vessel at port; not an owned AYKOP vessel",
+  "processing": "Six-second muted 24fps loop with a 0.4-second wraparound crossfade, H.264 faststart; 1280px CRF29 desktop and 640px CRF29 phone. WebP posters at 1280px/640px from the same original source. No ownership claim.",
+  "files": [
+    "cargo-loop.mp4",
+    "cargo-loop-mobile.mp4",
+    "cargo-poster.webp",
+    "cargo-poster-640.webp"
+  ],
+  "generated": false
+}

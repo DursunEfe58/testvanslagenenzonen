@@ -1,0 +1,149 @@
+{
+  "ocean-ship.jpg": {
+    "source": "https://images.unsplash.com/photo-1558533151-547765c2596a",
+    "credit": "J.f Manzanero / Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for owned vessel at sea",
+    "generated": false
+  },
+  "hero-ship.jpg": {
+    "source": "https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e",
+    "credit": "Bent Van Aeken / Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for fleet presentation",
+    "generated": false
+  },
+  "ship-detail.jpg": {
+    "source": "https://images.unsplash.com/photo-1518527989017-5baca7a58d3c",
+    "credit": "Shaah Shahidh / Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for maritime technical work",
+    "generated": false
+  },
+  "port.jpg": {
+    "source": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3",
+    "credit": "Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for port operations",
+    "generated": false
+  },
+  "mooring.jpg": {
+    "role": "stand-in maritime equipment detail",
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1609619367733-4fa6b119034d",
+    "generated": false,
+    "credit": "Maciej Karoń / Unsplash"
+  },
+  "port-portrait.jpg": {
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3",
+    "role": "Portrait crop of same port photo for tall phone frame",
+    "generated": false
+  },
+  "ship-detail-portrait.jpg": {
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1518527989017-5baca7a58d3c",
+    "role": "Portrait crop of same vessel detail for phone",
+    "generated": false
+  },
+  "port.webp": {
+    "source": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3",
+    "credit": "Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for port operations",
+    "generated": false,
+    "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
+  },
+  "port-portrait.webp": {
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3",
+    "role": "Portrait crop of same port photo for tall phone frame",
+    "generated": false,
+    "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
+  },
+  "ship-detail.webp": {
+    "source": "https://images.unsplash.com/photo-1518527989017-5baca7a58d3c",
+    "credit": "Shaah Shahidh / Unsplash",
+    "license": "Unsplash License",
+    "role": "stand-in for maritime technical work",
+    "generated": false,
+    "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
+  },
+  "ship-detail-portrait.webp": {
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1518527989017-5baca7a58d3c",
+    "role": "Portrait crop of same vessel detail for phone",
+    "generated": false,
+    "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
+  },
+  "mooring.webp": {
+    "role": "stand-in maritime equipment detail",
+    "license": "Unsplash License",
+    "source": "https://images.unsplash.com/photo-1609619367733-4fa6b119034d",
+    "generated": false,
+    "credit": "Maciej Karoń / Unsplash",
+    "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
+  },
+  "ship-engine.webp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ship_engine.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ship_engine.jpg",
+    "credit": "Anusha Narayanan / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "role": "Illustrative marine engine detail; not evidence of Aykop equipment or staff",
+    "generated": false,
+    "processing": "Resized and compressed to WebP; responsive cover cropping and restrained CSS colour treatment. Derivatives distributed under CC BY-SA 4.0."
+  },
+  "ship-engine-640.webp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ship_engine.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ship_engine.jpg",
+    "credit": "Anusha Narayanan / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "role": "Illustrative marine engine detail; not evidence of Aykop equipment or staff",
+    "generated": false,
+    "processing": "Resized and compressed to WebP; responsive cover cropping and restrained CSS colour treatment. Derivatives distributed under CC BY-SA 4.0."
+  },
+  "services/shipowning.jpeg": {
+    "source": "User-supplied photograph",
+    "role": "Shipowning and chartering photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  },
+  "services/chartering.jpg": {
+    "source": "User-supplied photograph",
+    "role": "Shipowning and chartering photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  },
+  "services/ship-management.jpg": {
+    "source": "User-supplied photograph",
+    "role": "Ship management and port agency photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  },
+  "services/port-agency.jpg": {
+    "source": "User-supplied photograph",
+    "role": "Ship management and port agency photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  },
+  "services/electronics-automation.jpg": {
+    "source": "User-supplied photograph",
+    "role": "Electronics and repair photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  },
+  "services/repair-maintenance.jpg": {
+    "source": "User-supplied photograph",
+    "role": "Electronics and repair photographs",
+    "processing": "Original copied byte-for-byte; CSS cover positioning only.",
+    "ownership": "Supplied for use in this website; no independent ownership assertion.",
+    "generated": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "User-supplied aykop-video.mp4",
+  "sourceSHA256": "4B24526BF6B7D3F7FB8F3E9548C956EF8A53F92CFEA1FC7FE7F7C6B7F569EC6E",
+  "websiteSHA256": "4B24526BF6B7D3F7FB8F3E9548C956EF8A53F92CFEA1FC7FE7F7C6B7F569EC6E",
+  "originalAndWebsiteIdentical": true,
+  "bytes": 79718671,
+  "durationSeconds": 56.75,
+  "dimensions": "1920x1080",
+  "frameRate": 59.94,
+  "videoCodec": "H.264 High",
+  "audioCodec": "AAC stereo",
+  "websiteFile": "assets/hero/aykop-video.mp4",
+  "processing": "None. Original MP4 copied byte-for-byte. No trimming, transcoding, resizing, colour changes, audio removal, fades or speed changes. The same file is used on desktop and mobile.",
+  "posters": "Separate WebP stills extracted from the first source frame for loading/reduced-motion fallback; creating these did not modify the video.",
+  "behavior": "Existing muted inline autoplay and normal end-to-start looping; pauses offscreen/hidden. Reduced motion and data saving retain the still. Muting is a browser playback setting; the source audio remains in the unchanged MP4.",
+  "rights": "User supplied; no independent ownership or licence assertion."
+}
