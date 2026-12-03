@@ -1,0 +1,149 @@
+/* User-selected Aykop direction: industrial type, maritime imagery, yellow/red/black. */
+:root { --nav:80px; }
+@media(max-width:639px) { :root { --nav:64px; } }
+html[data-radius] { --r-sm:2px; --r-md:4px; --r-lg:8px; --r-btn:2px; }
+body { background:var(--p-bg); }
+.nav { --bg:#141414; --ink:#fff; --muted:#c6c5c0; --accent:#f4c400; --action:#f4c400; --action-ink:#141414; --line:rgba(255,255,255,.18); --line-strong:rgba(255,255,255,.4); background:var(--bg); color:var(--ink); }
+.brand-name { font-weight:800; letter-spacing:.015em; }
+.brand-sub { color:var(--brand-yellow); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.16em; line-height:1.8; }
+/* A classic serif wordmark echoes the engraved lettering in the supplied shield. */
+.nav .brand-name { font-family:'Newsreader',Georgia,serif; font-size:26px; font-weight:400; line-height:1.1; letter-spacing:.04em; }
+.nav .brand-sub { font-family:inherit; font-size:12px; font-weight:400; line-height:1.4; letter-spacing:.14em; }
+@media(max-width:639px) {
+ .nav .brand-name { font-size:20px; }
+ .nav .brand-sub { font-size:11px; }
+}
+.nav .nav__logo > .brand-logo { display:block; flex:none; width:auto; height:56px; object-fit:contain; background:#fff; border-radius:2px; }
+.footer.footer--refined .footer__brand .nav__logo > .brand-logo { display:block; flex:none; width:auto; height:112px; object-fit:contain; background:#fff; border-radius:2px; }
+.nav .nav__logo .mark,.footer.footer--refined .footer__brand .mark { background:linear-gradient(90deg,#f4c400 50%,#bc2925 50%); }
+.nav__link { font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.nav__link:hover,.nav__link:focus-visible { color:var(--brand-yellow); }
+.nav__actions .btn,.nav__menu .menu-col a { font-weight:700; }
+.nav .nav__menu { --bg:#1e1e1e; --ink:#fff; --muted:#c6c5c0; background:var(--bg); color:var(--ink); }
+.nav__menu .t-label { color:var(--brand-yellow); }
+.nav__menu a span { color:var(--muted); font-weight:400; }
+.nav a:focus-visible,.nav button:focus-visible { outline:2px solid var(--brand-yellow); outline-offset:4px; }
+/* Blur lives on a separate layer so the fixed mobile sheet still fills the viewport. */
+.nav.nav--overlay { --nav-surface:rgba(20,20,20,.28); isolation:isolate; background:transparent; transition:color 180ms ease,border-color 180ms ease; }
+.nav--overlay::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--nav-surface); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); transition:background-color 180ms ease; pointer-events:none; }
+.nav.nav--overlay:is(.is-scrolled,.is-open) { --bg:#fff; --ink:#141414; --muted:#56534e; --accent:#bc2925; --line:rgba(20,20,20,.12); --line-strong:rgba(20,20,20,.4); --nav-surface:#fff; }
+.nav--overlay .nav__brandmark { display:grid; flex:none; width:54px; height:64px; }
+.nav--overlay .nav__brandmark > .brand-logo { grid-area:1 / 1; display:block; width:100%; height:100%; object-fit:contain; background:transparent; transition:opacity 180ms ease; }
+.nav--overlay .brand-logo--dark { opacity:0; }
+.nav--overlay:is(.is-scrolled,.is-open) .brand-logo--light { opacity:0; }
+.nav--overlay:is(.is-scrolled,.is-open) .brand-logo--dark { opacity:1; }
+.nav--overlay:is(.is-scrolled,.is-open) .brand-sub { color:var(--brand-red); }
+.nav--overlay:is(.is-scrolled,.is-open) :is(.nav__link:hover,.nav__link:focus-visible) { color:var(--brand-red); }
+.nav.nav--overlay .nav__menu { --bg:#fff; --ink:#141414; --muted:#56534e; --action:#bc2925; --line:rgba(20,20,20,.12); background:var(--bg); color:var(--ink); }
+.nav--overlay .nav__menu .t-label { color:var(--brand-red); }
+.nav--overlay:is(.is-scrolled,.is-open) :is(a,button):focus-visible { outline-color:var(--brand-red); }
+@media(max-width:1023px) {
+ .nav.nav--overlay.is-open :is(.nav__links,.nav__actions) { background:#fff; color:#141414; }
+}
+@media(max-width:639px) { .nav--overlay .nav__brandmark { width:40px; height:48px; } }
+@media(prefers-reduced-motion:reduce) { .nav.nav--overlay,.nav--overlay::before,.nav--overlay .nav__brandmark > .brand-logo { transition:none; } }
+.btn { min-height:48px; font-weight:700; font-size:14px; letter-spacing:.03em; text-transform:uppercase; }
+.link { font-weight:700; }
+main > .hero.hero--video { background:#141414; }
+@media(min-width:1024px) { .hero-film__media { inset:0; } }
+.hero-film__media::after { background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.28) 42%,rgba(0,0,0,0) 80%); }
+.hero--video .hero__text { width:58%; max-width:760px; }
+/* Aykop's .rv-14-banner__title uses sans-serif at bold (700), with normal tracking. */
+.hero--video h1 { max-width:none; font-family:sans-serif; font-size:clamp(36px,3.7vw,54px); font-weight:700; line-height:1.06; letter-spacing:normal; text-transform:uppercase; text-wrap:balance; }
+.hero-title__outline { display:block; color:transparent; -webkit-text-stroke:1px #fff; paint-order:stroke fill; }
+.hero-title__solid { display:block; color:var(--brand-yellow); margin-top:8px; }
+.hero--video .hero__lead { font-size:16px; font-weight:400; line-height:1.6; max-width:52ch!important; }
+.hero-service-link { font-weight:600; }
+.hero--video .hero-origin { display:flex; align-items:center; gap:16px; font-size:13px; color:#e2e0d9; }
+.hero-origin::before { content:""; flex:none; width:32px; height:3px; background:var(--brand-red); }
+.hero[data-wave-host]::before,.hero[data-wave-host]::after { z-index:1; height:52px; }
+#services h2,#fleet h2,#company h2,#enquiry h2 { font-size:clamp(30px,3.65vw,52px); font-weight:800; line-height:1.06; letter-spacing:-.03em; text-transform:uppercase; }
+#services .service-grid { display:block; }
+#services .service-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+#services .service-group { min-width:0; overflow:hidden; background:#fff; padding-bottom:24px; border-radius:4px; border:1px solid #dedbd3; }
+.service-group__media { overflow:hidden; aspect-ratio:16 / 9; background:var(--p-surface); }
+.service-group__media img { width:100%; height:100%; object-fit:cover; transition:transform 500ms cubic-bezier(.16,1,.3,1); }
+#services .service-group h3 { margin:24px 24px 8px; color:var(--brand-red); font-size:18px; line-height:1.3; font-weight:800; text-transform:uppercase; }
+#services .service-list { margin:0 24px; }
+#services .service-list :is(a,.service-row) { gap:16px; min-height:112px; padding:16px 0; }
+#services .service-name { font-size:20px; font-weight:700; line-height:1.25; }
+#services .service-desc { margin-top:8px; font-size:16px; line-height:1.5; }
+#services .service-plus { color:var(--brand-red); font-size:16px; font-weight:700; }
+#services .service-list > li:last-child { border-bottom:0; }
+main > #fleet.section { --bg:#141414; --ink:#fff; --muted:#c6c5c0; --action:#f4c400; --action-ink:#141414; --line:rgba(255,255,255,.2); background:var(--bg); color:var(--ink); height:auto; min-height:0; padding:96px 0 112px; display:block; }
+/* Keep section titles comfortably below the fixed navigation after anchor jumps. */
+main > :is(#services,#fleet,#company) { scroll-margin-top:24px; }
+main > #fleet.section > .wrap { height:auto; }
+#fleet .link { color:var(--brand-yellow); text-decoration-color:var(--brand-yellow); }
+#fleet .fleet-film { height:auto; min-height:0; aspect-ratio:2 / 1; border-radius:4px; }
+main > #company.section { background:#fff; }
+#company h2,#enquiry h2 { color:var(--brand-red); }
+.company-facts dd { font-weight:700; }
+.field label { font-weight:600; }
+.field input:focus,.field select:focus,.field textarea:focus { outline:2px solid var(--brand-red); outline-offset:2px; box-shadow:none; }
+.form-submit .btn { background:var(--brand-red); color:#fff; }
+.footer.footer--refined .footer__intro h2 { color:var(--brand-yellow); font-size:clamp(30px,3.7vw,52px); font-weight:800; line-height:1.06; text-transform:uppercase; }
+.footer.footer--refined .footer__intro > .btn { font-weight:700; font-size:14px; }
+.footer.footer--refined .footer__col h3 { color:var(--brand-yellow); font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.footer.footer--refined .brand-sub { color:var(--brand-yellow); font-size:12px; }
+.footer.footer--refined .footer__col a:hover,.footer__policies a:hover { color:var(--brand-yellow); }
+.footer.footer--refined a:focus-visible { outline-color:var(--brand-yellow); }
+.legal-page h1,.legal-page h2 { font-weight:800; text-transform:uppercase; }
+.legal-page a { color:var(--brand-red); }
+@media(hover:hover) and (pointer:fine) { .service-group:hover .service-group__media img { transform:scale(1.025); } }
+@media(max-width:1023px) {
+ .nav.is-open .nav__links,.nav.is-open .nav__actions { background:#141414; color:#fff; }
+ .nav.is-open .nav__link { font-size:18px; }
+ .hero--video .hero__text { width:100%; max-width:760px; }
+ .hero--video h1 { font-size:clamp(36px,4.5vw,48px); max-width:17ch; }
+ .hero-film__media::after { content:none; }
+}
+@media(max-width:1279px) {
+ #services .service-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #services .service-group:last-child { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; column-gap:24px; padding:0; }
+ #services .service-group:last-child .service-group__media { grid-row:1 / 3; aspect-ratio:auto; }
+ #services .service-group:last-child h3 { margin-left:0; }
+ #services .service-group:last-child .service-list { margin-left:0; margin-bottom:24px; }
+}
+@media(max-width:639px) {
+ .nav .nav__logo > .brand-logo { height:42px; }
+ .nav__bar { gap:16px; }
+ .hero--video h1 { font-size:clamp(28px,8vw,34px); max-width:none; }
+ .hero--video .hero__lead { font-size:16px; }
+ .hero--video .hero__text { width:100%; }
+ .hero--video .hero-origin { font-size:12px; gap:12px; }
+ .hero-origin::before { width:24px; }
+ .hero[data-wave-host]::before,.hero[data-wave-host]::after { height:31.2px; }
+ #services .service-groups { grid-template-columns:minmax(0,1fr); gap:24px; }
+ #services .service-group,#services .service-group:last-child { display:grid; grid-template-columns:88px minmax(0,1fr); gap:16px; padding:20px; }
+ #services .service-group .service-group__media,#services .service-group:last-child .service-group__media { grid-column:1; grid-row:1; width:88px; height:72px; aspect-ratio:auto; border-radius:2px; }
+ #services .service-group h3,#services .service-group:last-child h3 { grid-column:2; grid-row:1; margin:0; align-self:center; font-size:18px; }
+ #services .service-group .service-list,#services .service-group:last-child .service-list { grid-column:1 / -1; margin:0; }
+ #services .service-list :is(a,.service-row) { min-height:96px; padding:16px 0; }
+ #services .service-name { font-size:19px; }
+ #services .service-desc { margin-top:4px; }
+ main > #fleet.section { padding:80px 0 80px; }
+ main > :is(#services,#fleet,#company) { scroll-margin-top:16px; }
+ #fleet .fleet-film { aspect-ratio:16 / 10; }
+ #fleet .fleet-head > div { margin-top:24px; }
+ .footer.footer--refined .footer__intro > .btn { font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce) { .service-group__media img { transition:none; } .service-group:hover .service-group__media img { transform:none; } }
+@media(forced-colors:active) { .hero-title__outline { color:CanvasText; -webkit-text-stroke:0; } }
+
+/* Informational close after removal of all quote and form UI. */
+.footer.footer--information .footer__sitemap { margin-top:0; padding-top:0; border-top:0; }
+.service-list > li[id] { scroll-margin-top:calc(var(--nav,72px) + 24px); }
+
+/* Two supplied photos per service group; the existing three-box layout stays fixed. */
+[data-service-photos] { position:relative; isolation:isolate; }
+[data-service-photos] > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+[data-service-photos] > .service-photo--alternate { opacity:0; animation:service-photo-swap 10s ease-in-out infinite both paused; }
+[data-sea-motion="running"] [data-service-photos][data-photos-ready="true"][data-photos-visible="true"] > .service-photo--alternate { animation-play-state:running; }
+#services[data-wave-visible="false"] .service-photo--alternate,[data-page-hidden="true"] [data-service-photos][data-photos-ready="true"][data-photos-visible="true"] > .service-photo--alternate { animation-play-state:paused; }
+[data-sea-motion="paused"] [data-service-photos] > .service-photo--alternate { animation:none; opacity:0; }
+[data-service-photos] img[data-subject="shipowning"] { object-position:50% 52%; }
+[data-service-photos] img[data-subject="ship-management"] { object-position:42% 50%; }
+[data-service-photos] img[data-subject="repair-maintenance"] { object-position:65% 50%; }
+@keyframes service-photo-swap { 0%,42%,100% { opacity:0; } 50%,92% { opacity:1; } }
+@media(prefers-reduced-motion:reduce) { [data-service-photos] > .service-photo--alternate { animation:none; opacity:0; } }

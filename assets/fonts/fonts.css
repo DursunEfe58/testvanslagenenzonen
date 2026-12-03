@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(font-4.ttf) format('truetype');
+}
+
+
+@font-face {font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(hanken-700.ttf) format('truetype');}
+@font-face {font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(hanken-800.ttf) format('truetype');}

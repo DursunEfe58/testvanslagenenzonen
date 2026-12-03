@@ -1,0 +1,25 @@
+{
+  "source": "User-supplied codex-clipboard-4f0e31c8-2113-4886-bbcf-32b53166c242.jpg",
+  "sha256": "8de08a76fde85b1f36e304b1b317802d96925e09df3d11e684815719cc3feb6c",
+  "processing": "Original JPEG copied unchanged. Logo proportions, colours, lettering and all supplied details preserved. Favicon embeds the same JPEG.",
+  "usage": [
+    "Footer",
+    "Browser icon"
+  ],
+  "header_variants": [
+    {
+      "source": "User-supplied LOGO wit.png",
+      "asset": "logo-white.png",
+      "sha256": "466531cbb89f7e60c722106095657ad57b00af45d8214713607996422dff8a95",
+      "usage": "Transparent blurred navigation over the hero",
+      "processing": "Original transparent PNG copied unchanged"
+    },
+    {
+      "source": "User-supplied LOGO zwart.png",
+      "asset": "logo-black.png",
+      "sha256": "5394123e63c0b6e363ff71de0c256e33a463c2043a5beda3302abe0333a65182",
+      "usage": "White scrolled navigation and open mobile menu",
+      "processing": "Original transparent PNG copied unchanged"
+    }
+  ]
+}
