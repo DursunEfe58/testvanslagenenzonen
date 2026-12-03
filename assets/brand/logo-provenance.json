@@ -3,7 +3,6 @@
   "sha256": "8de08a76fde85b1f36e304b1b317802d96925e09df3d11e684815719cc3feb6c",
   "processing": "Original JPEG copied unchanged. Logo proportions, colours, lettering and all supplied details preserved. Favicon embeds the same JPEG.",
   "usage": [
-    "Footer",
     "Browser icon"
   ],
   "header_variants": [
@@ -11,7 +10,7 @@
       "source": "User-supplied LOGO wit.png",
       "asset": "logo-white.png",
       "sha256": "466531cbb89f7e60c722106095657ad57b00af45d8214713607996422dff8a95",
-      "usage": "Transparent blurred navigation over the hero",
+      "usage": "Transparent blurred navigation over the hero and dark footer",
       "processing": "Original transparent PNG copied unchanged"
     },
     {

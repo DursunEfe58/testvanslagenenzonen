@@ -26,11 +26,7 @@
   font-display: swap;
   src: url(font-4.ttf) format('truetype');
 }
-<<<<<<< HEAD
 
-=======
-
->>>>>>> 142d6cdb02fd7a44b18ced815356c33e9f05bf81
 
 @font-face {font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(hanken-700.ttf) format('truetype');}
 @font-face {font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(hanken-800.ttf) format('truetype');}

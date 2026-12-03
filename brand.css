@@ -14,7 +14,9 @@ body { background:var(--p-bg); }
  .nav .brand-sub { font-size:11px; }
 }
 .nav .nav__logo > .brand-logo { display:block; flex:none; width:auto; height:56px; object-fit:contain; background:#fff; border-radius:2px; }
-.footer.footer--refined .footer__brand .nav__logo > .brand-logo { display:block; flex:none; width:auto; height:112px; object-fit:contain; background:#fff; border-radius:2px; }
+.footer.footer--refined .footer__brand .nav__logo > .brand-logo { display:block; flex:none; width:auto; height:112px; object-fit:contain; background:transparent; }
+.footer.footer--refined .footer__brand .brand-name { font-family:'Newsreader',Georgia,serif; font-weight:400; line-height:1.1; letter-spacing:.04em; }
+.footer.footer--refined .footer__brand .brand-sub { font-family:inherit; font-weight:400; line-height:1.4; letter-spacing:.14em; }
 .nav .nav__logo .mark,.footer.footer--refined .footer__brand .mark { background:linear-gradient(90deg,#f4c400 50%,#bc2925 50%); }
 .nav__link { font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
 .nav__link:hover,.nav__link:focus-visible { color:var(--brand-yellow); }
@@ -96,7 +98,7 @@ main > #company.section { background:#fff; }
  .nav.is-open .nav__link { font-size:18px; }
  .hero--video .hero__text { width:100%; max-width:760px; }
  .hero--video h1 { font-size:clamp(36px,4.5vw,48px); max-width:17ch; }
- .hero-film__media::after { content:none; }
+ .hero-film__media::after { background:linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,.28) 50%,rgba(0,0,0,.4)); }
 }
 @media(max-width:1279px) {
  #services .service-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
