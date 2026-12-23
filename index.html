@@ -41,7 +41,45 @@
       <div class="nav__item"><a class="nav__link" href="#fleet">Shipping</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"></button>
+  </div>
+  <div class="site-menu" id="site-menu" inert>
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="assets/video/cargo-loop.mp4" data-src-mobile="assets/video/cargo-loop-mobile.mp4"></video>
+    <div class="site-menu__body">
+      <nav class="site-menu__links" aria-label="Full navigation">
+        <a href="#top">Home</a>
+        <details name="menu-section">
+          <summary>Company</summary>
+          <div>
+            <a href="#company">About Van Slagen &amp; Zonen</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="credits.html">Image &amp; film credits</a>
+          </div>
+        </details>
+        <details name="menu-section">
+          <summary>Services</summary>
+          <div>
+            <a href="#services">All services</a>
+            <a href="#shipowning">Shipowning</a>
+            <a href="#chartering">Chartering</a>
+            <a href="#ship-management">Ship management</a>
+            <a href="#port-agency">Port agency</a>
+            <a href="#electronics-automation">Electronics &amp; automation</a>
+            <a href="#repair-maintenance">Repair &amp; maintenance</a>
+          </div>
+        </details>
+        <a href="#fleet">Shipping</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <dl class="site-menu__info">
+        <dt>Company</dt>
+        <dd>Van Slagen &amp; Zonen BV</dd>
+        <dt>Address</dt>
+        <dd>O. L. Vrouwstraat 37<br>2400 Mol, Belgium</dd>
+        <dt>Company number</dt>
+        <dd>BE 1035.620.005</dd>
+      </dl>
+    </div>
   </div>
 </header>
 <main id="top">

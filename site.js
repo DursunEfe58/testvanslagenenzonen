@@ -18,15 +18,21 @@ if (navigation) {
 }
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused = reducedMotion.matches || navigator.connection?.saveData === true;
-const films = [...document.querySelectorAll('[data-hero-film], [data-fleet-film]')].map(host => ({
+const menu = document.getElementById('site-menu');
+const films = [...document.querySelectorAll('[data-hero-film], [data-fleet-film], #site-menu')].map(host => ({
   host, video: host.querySelector('video'), inView: false, autoplayBlocked: false, epoch: 0
 })).filter(film => film.video);
+
+function canPlay(film) {
+  const menuOpen = menu && !menu.inert;
+  const visible = film.host === menu ? menuOpen : film.inView && !menuOpen;
+  return visible && !motionPaused && !document.hidden && !film.autoplayBlocked;
+}
 
 async function syncFilm(film) {
   const { host, video } = film;
   const epoch = ++film.epoch;
-  const shouldPlay = !motionPaused && film.inView && !document.hidden && !film.autoplayBlocked;
-  if (!shouldPlay) { video.pause(); return; }
+  if (!canPlay(film)) { video.pause(); return; }
   if (!video.getAttribute('src')) {
     video.muted = true;
     video.defaultMuted = true;
@@ -37,7 +43,7 @@ async function syncFilm(film) {
   try {
     await video.play();
     // A preference/visibility change can arrive while play() is pending.
-    if (film.epoch !== epoch && (motionPaused || !film.inView || document.hidden)) video.pause();
+    if (film.epoch !== epoch && !canPlay(film)) video.pause();
   } catch (error) {
     if (error.name === 'NotAllowedError') film.autoplayBlocked = true;
     host.dataset.videoReady = 'false';
@@ -67,7 +73,7 @@ if ('IntersectionObserver' in window) {
       syncFilm(film);
     }
   }, { threshold: 0.05 });
-  films.forEach(film => filmObserver.observe(film.host));
+  films.forEach(film => { if (film.host !== menu) filmObserver.observe(film.host); });
 } else {
   films.forEach(film => { film.inView = true; });
 }
@@ -81,6 +87,33 @@ function updateDevicePreference() {
 reducedMotion.addEventListener('change', updateDevicePreference);
 navigator.connection?.addEventListener?.('change', updateDevicePreference);
 applyMotionState();
+
+if (menu) {
+  const toggle = navigation.querySelector('.menu-toggle');
+  const content = document.querySelectorAll('main, footer');
+  function setMenu(open) {
+    navigation.classList.toggle('has-menu', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.inert = !open;
+    content.forEach(section => { section.inert = open; });
+    if (open) {
+      menu.querySelectorAll('details').forEach(section => { section.open = false; });
+      menu.querySelector('.site-menu__body').scrollTop = 0;
+    }
+    films.forEach(syncFilm);
+  }
+  toggle.addEventListener('click', () => setMenu(menu.inert));
+  navigation.addEventListener('click', event => {
+    if (!menu.inert && event.target.closest('a[href]')) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (menu.inert || event.key !== 'Escape') return;
+    event.stopImmediatePropagation();
+    setMenu(false);
+    toggle.focus();
+  }, true);
+}
 
 // Start each photo pair only after both local images are available.
 const servicePhotoObserver = 'IntersectionObserver' in window
