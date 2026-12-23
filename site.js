@@ -52,7 +52,7 @@ async function syncFilm(film) {
     video.muted = true;
     video.defaultMuted = true;
     const mobile = matchMedia('(max-width: 639px)').matches;
-    video.src = mobile ? video.dataset.srcMobile : video.dataset.src;
+    video.src = (mobile && video.dataset.srcMobile) || video.dataset.src;
     video.load();
   }
   try {

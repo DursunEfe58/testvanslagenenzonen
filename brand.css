@@ -86,7 +86,7 @@ html:has(.nav.has-menu) { overflow:hidden; }
 .site-menu::before,.site-menu video,.site-menu::after {
  content:""; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1;
 }
-.has-menu .site-menu::before { background:center/cover url("assets/video/cargo-poster.webp"); }
+.has-menu .site-menu::before { background:center/cover url("assets/video/aykop-menu-poster.webp"); }
 .site-menu video { opacity:0; }
 .site-menu[data-video-ready="true"] video { opacity:1; }
 .site-menu::after { background:linear-gradient(180deg,rgba(6,10,13,.91),rgba(8,12,15,.64) 45%,rgba(6,10,13,.93)); }
