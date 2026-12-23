@@ -12,7 +12,7 @@
   <meta property="og:type" content="website"><meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Canonical URL is added when the final domain is confirmed. -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/maritime-icon.png" type="image/png">
   <link rel="preload" as="image" href="assets/hero/video-poster.webp" imagesrcset="assets/hero/video-poster-mobile.webp 960w, assets/hero/video-poster.webp 1600w" imagesizes="(max-width: 639px) max(100vw, 85svh), (max-width: 1023px) max(100vw, calc((100svh - 480px) * 16 / 9)), max(100vw, calc((100svh - 72px) * 16 / 9))">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/system.css">
@@ -21,15 +21,25 @@
   <link rel="stylesheet" href="assets/layout/layout.css">
   <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="brand.css">
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="alternate" hreflang="nl" href="nl/index.html">
+<link rel="alternate" hreflang="fr" href="fr/index.html">
 </head>
 <body>
-<!-- service; Aykop-inspired yellow / red / black; Hanken Grotesk; user-supplied ocean film; nav-mega; footer-dark; close-type; tonal; dots; picture-develops in company. -->
+<!-- service; Aykop-inspired yellow / red / black; Hanken Grotesk; user-supplied ocean film; nav-mega; footer-dark; close-type; tonal; dots. -->
 <header class="nav nav--overlay">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Van Slagen &amp; Zonen home"><span class="nav__brandmark" aria-hidden="true"><img class="brand-logo brand-logo--light" src="assets/brand/logo-white.png" alt="" width="1856" height="2304" fetchpriority="high" decoding="async"><img class="brand-logo brand-logo--dark" src="assets/brand/logo-black.png" alt="" width="960" height="1152" decoding="async"></span><span class="brand-name">VAN SLAGEN<span class="brand-sub">&amp; ZONEN</span></span></a>
+    <a class="nav__logo" href="#top" aria-label="Van Slagen &amp; Zonen home"><span class="nav__brandmark" aria-hidden="true"><img class="brand-logo brand-logo--light" src="assets/brand/maritime-logo-light.png" alt="" width="900" height="364" fetchpriority="high" decoding="async"><img class="brand-logo brand-logo--dark" src="assets/brand/maritime-logo.png" alt="" width="900" height="364" decoding="async"></span></a>
     <nav class="nav__links" aria-label="Main navigation">
-      <div class="nav__item"><a class="nav__link" href="#company">Company</a></div>
+      <div class="nav__item nav__corporate">
+        <a class="nav__link" href="corporate.html">Corporate<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="nav__menu corporate-dropdown">
+          <a href="corporate.html#story">Our Story</a>
+          <a href="corporate.html#partnership">Our Partnership with AYKOP Group</a>
+          <a href="corporate.html#europe">A Strategic Presence in Europe</a>
+          <a href="corporate.html#vision">Our Vision</a>
+        </div>
+      </div>
       <div class="nav__item">
         <a class="nav__link" href="#services">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         <div class="nav__menu"><div class="wrap grid">
@@ -39,8 +49,9 @@
         </div></div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#fleet">Shipping</a></div>
-      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
     </nav>
+    <nav class="language-switch" aria-label="Language"><span lang="en" aria-current="true">EN</span><a data-language-switch href="nl/index.html" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><a data-language-switch href="fr/index.html" hreflang="fr" lang="fr" aria-label="Français">FR</a></nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"></button>
   </div>
   <div class="site-menu" id="site-menu" inert>
@@ -49,11 +60,13 @@
       <nav class="site-menu__links" aria-label="Full navigation">
         <a href="#top">Home</a>
         <details name="menu-section">
-          <summary>Company</summary>
+          <summary>Corporate</summary>
           <div>
-            <a href="#company">About Van Slagen &amp; Zonen</a>
+            <a href="corporate.html">Our Story</a>
+            <a href="corporate.html#partnership">Our Partnership with AYKOP Group</a>
+            <a href="corporate.html#europe">A Strategic Presence in Europe</a>
+            <a href="corporate.html#vision">Our Vision</a>
             <a href="privacy.html">Privacy</a>
-            <a href="credits.html">Image &amp; film credits</a>
           </div>
         </details>
         <details name="menu-section">
@@ -69,7 +82,7 @@
           </div>
         </details>
         <a href="#fleet">Shipping</a>
-        <a href="#contact">Contact</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <dl class="site-menu__info">
         <dt>Company</dt>
@@ -78,6 +91,11 @@
         <dd>O. L. Vrouwstraat 37<br>2400 Mol, Belgium</dd>
         <dt>Company number</dt>
         <dd>BE 1035.620.005</dd>
+        <dt class="site-menu__contact">Contact information</dt>
+        <dd class="site-menu__contact">
+          <a href="mailto:info@slagenzonen.com">info@slagenzonen.com</a>
+          <a href="tel:+32487937853">+32 487 93 78 53</a>
+        </dd>
       </dl>
     </div>
   </div>
@@ -100,18 +118,18 @@
   <section class="section" data-wave-host id="company" aria-labelledby="company-h">
     <div class="wrap grid grid--top company-grid">
       <div class="span-6">
-        <div class="section-head"><h2 id="company-h">About Van Slagen &amp; Zonen.</h2></div>
-        <p class="measure">Van Slagen &amp; Zonen is a Belgian maritime company based in Mol. Its registered activities include sea and coastal freight transport.</p>
-        <dl class="company-facts"><div><dt>Established</dt><dd>17 March 2026</dd></div><div><dt>Based in</dt><dd>Mol, Belgium</dd></div><div><dt>Company no.</dt><dd>BE1035.620.005</dd></div></dl>
+        <div class="section-head"><h2 id="company-h">Corporate</h2></div>
+        <p class="measure">In 2023, Belgian and Turkish entrepreneurs met at a maritime trade fair in Rotterdam. Their collaboration in ship supply led to the founding of Van Slagen &amp; Zonen Maritime in Belgium in 2026, together with AYKOP Group.</p>
+        <p class="measure">From Mol, we focus on trade routes linking the Mediterranean, Europe and West Africa.</p>
+        <a class="link" href="corporate.html">Read our story</a>
       </div>
-      <!-- Client slot: replace this licensed technical stand-in with an owned operational photograph. -->
-      <figure class="company-photo span-6 start-7" data-moment="picture-develops"><img src="assets/img/ship-engine.webp" srcset="assets/img/ship-engine-640.webp 640w, assets/img/ship-engine.webp 1280w" sizes="(max-width: 639px) calc((100vw - 48px) * 4 / 3), (max-width: 1023px) calc((100vw - 96px) * 4 / 3), (min-width: 1440px) 838px, calc((100vw - 184px) * 2 / 3)" alt="Marine engine, pipework and access platforms inside a ship's engine room" width="1280" height="720" data-source="stand-in" data-subject="marine engine and technical systems" loading="lazy"><span class="sea-currents" aria-hidden="true"></span></figure>
+      <dl class="company-facts span-5 start-8"><div><dt>Established</dt><dd>17 March 2026</dd></div><div><dt>Based in</dt><dd>Mol, Belgium</dd></div><div><dt>Company no.</dt><dd>BE1035.620.005</dd></div></dl>
     </div>
   </section>
 
   <section class="section" data-wave-host id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <div class="section-head services-head"><h2 id="services-h">Shipping and<br>technical services.</h2><p>Commercial, operational and technical services, with one place to start.</p></div>
+      <div class="section-head services-head"><h2 id="services-h">Shipping and technical services.</h2><p>From chartering a vessel to coordinating a port call, our team supports you at sea and ashore.</p></div>
       <div class="service-grid">
         <div class="service-groups">
           <div class="service-group" role="group" aria-labelledby="commercial-h"><div class="service-group__media" data-service-photos aria-label="Shipowning and chartering photographs"><img src="assets/img/services/shipowning.jpeg" alt="General cargo vessels at a dock" data-source="client" data-subject="shipowning" width="1024" height="1024" loading="lazy" decoding="async"><img class="service-photo--alternate" src="assets/img/services/chartering.jpg" alt="A chartering agreement being signed" data-source="client" data-subject="chartering" width="912" height="712" loading="lazy" decoding="async"></div><h3 id="commercial-h">Commercial</h3>
@@ -132,14 +150,9 @@
     </div>
   </section>
 
-  <section class="section" data-wave-host id="fleet" aria-labelledby="fleet-h">
+  <section class="section" id="fleet" aria-labelledby="fleet-h">
     <div class="wrap">
-      <div class="section-head fleet-head"><h2 id="fleet-h">General cargo<br>shipping.</h2><div><p>Chartering for general cargo movements.</p><a class="link" href="#services">Explore our services</a></div></div>
-      <div class="fleet-photo fleet-film" data-fleet-film>
-        <img class="fleet-film__poster" src="assets/video/cargo-poster.webp" srcset="assets/video/cargo-poster-640.webp 640w, assets/video/cargo-poster.webp 1280w" sizes="(max-width: 639px) max(100vw, 85svh), (max-width: 1023px) calc(100vw - 96px), (min-width: 1440px) 1280px, calc(100vw - 160px)" alt="A commercial vessel at port, seen from above" width="1280" height="720" data-source="stand-in" data-subject="commercial vessel in port" loading="lazy">
-        <video class="fleet-film__video" id="fleet-video" muted loop playsinline preload="none" aria-label="Aerial footage of a commercial vessel at port" data-src="assets/video/cargo-loop.mp4" data-src-mobile="assets/video/cargo-loop-mobile.mp4"></video>
-        
-      </div>
+      <div class="section-head fleet-head"><h2 id="fleet-h">General cargo shipping.</h2><div><p>Tell us what you need to ship, the loading and discharge ports, and your preferred dates.</p><a class="link" href="contact.html#bericht">Discuss your shipment</a></div></div>
     </div>
   </section>
 
@@ -149,16 +162,17 @@
     <div class="closing__links footer__sitemap">
       <div class="footer__columns">
         <div class="footer__brand">
-          <a class="nav__logo" href="#top" aria-label="Van Slagen &amp; Zonen home"><img class="brand-logo" src="assets/brand/logo-white.png" alt="" width="1856" height="2304" loading="lazy" decoding="async"><span class="brand-name">VAN SLAGEN<span class="brand-sub">&amp; ZONEN</span></span></a>
+          <a class="nav__logo" href="#top" aria-label="Van Slagen &amp; Zonen home"><img class="brand-logo" src="assets/brand/maritime-logo-light.png" alt="" width="900" height="364" loading="lazy" decoding="async"></a>
           <p class="footer__description">Maritime services.<br>O. L. Vrouwstraat 37<br>2400 Mol, Belgium.</p>
+          <p class="footer__contact"><a href="mailto:info@slagenzonen.com">info@slagenzonen.com</a><br><a href="tel:+32487937853">+32 487 93 78 53</a></p>
           <p class="footer__signature">From shore to sea.</p>
         </div>
-        <nav class="footer__col" aria-labelledby="footer-company-h"><h3 id="footer-company-h">Company</h3><ul><li><a href="#company">About Van Slagen &amp; Zonen</a></li><li><a href="#fleet">Cargo shipping</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+        <nav class="footer__col" aria-labelledby="footer-company-h"><h3 id="footer-company-h">Corporate</h3><ul><li><a href="corporate.html">Our Story</a></li><li><a href="#fleet">Cargo shipping</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
         <nav class="footer__col" aria-labelledby="footer-services-h"><h3 id="footer-services-h">Services</h3><ul><li><a href="#chartering">Chartering</a></li><li><a href="#ship-management">Ship management</a></li><li><a href="#repair-maintenance">Technical services</a></li></ul></nav>
       </div>
       <div class="footer__legal">
         <span>© 2026 Van Slagen &amp; Zonen BV</span>
-        <nav class="footer__policies" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="credits.html">Image &amp; film credits</a></nav>
+        <nav class="footer__policies" aria-label="Legal information"><a href="privacy.html">Privacy</a></nav>
       </div>
     </div>
   </div>

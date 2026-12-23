@@ -22,7 +22,7 @@ De webupload van GitHub accepteert maximaal 25 MiB per bestand. Gebruik daarom G
 - index.html: startpagina
 - site.css en brand.css: vormgeving
 - site.js en assets/: scripts, foto's, films, logo's, lettertypen en licenties
-- privacy.html en credits.html: informatiepagina's
+- privacy.html: privacyinformatie
 - .nojekyll: publiceert de statische bestanden zonder Jekyll-build
 
 Alle websitepaden zijn relatief en werken ook op een GitHub Pages-projectadres met een repositorynaam in het pad.

@@ -16,10 +16,25 @@ if (navigation) {
   window.addEventListener('pageshow', syncNavigation);
   syncNavigation();
 }
+
+const corporateItem = navigation?.querySelector('.nav__corporate');
+if (corporateItem) {
+  const resetDropdown = () => corporateItem.classList.remove('is-dismissed');
+  corporateItem.addEventListener('pointerenter', resetDropdown);
+  corporateItem.addEventListener('focusin', resetDropdown);
+  corporateItem.addEventListener('click', event => {
+    if (event.target.closest('.corporate-dropdown a')) corporateItem.classList.add('is-dismissed');
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && corporateItem.matches(':hover, :focus-within')) {
+      corporateItem.classList.add('is-dismissed');
+    }
+  });
+}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused = reducedMotion.matches || navigator.connection?.saveData === true;
 const menu = document.getElementById('site-menu');
-const films = [...document.querySelectorAll('[data-hero-film], [data-fleet-film], #site-menu')].map(host => ({
+const films = [...document.querySelectorAll('[data-hero-film], #site-menu')].map(host => ({
   host, video: host.querySelector('video'), inView: false, autoplayBlocked: false, epoch: 0
 })).filter(film => film.video);
 
@@ -94,7 +109,13 @@ if (menu) {
   function setMenu(open) {
     navigation.classList.toggle('has-menu', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const labels = {
+      en: { open: 'Open menu', close: 'Close menu' },
+      nl: { open: 'Menu openen', close: 'Menu sluiten' },
+      fr: { open: 'Ouvrir le menu', close: 'Fermer le menu' }
+    };
+    const menuLabels = labels[document.documentElement.lang] ?? labels.en;
+    toggle.setAttribute('aria-label', open ? menuLabels.close : menuLabels.open);
     menu.inert = !open;
     content.forEach(section => { section.inert = open; });
     if (open) {
@@ -105,7 +126,8 @@ if (menu) {
   }
   toggle.addEventListener('click', () => setMenu(menu.inert));
   navigation.addEventListener('click', event => {
-    if (!menu.inert && event.target.closest('a[href]')) setMenu(false);
+    const link = event.target.closest('a[href]');
+    if (!menu.inert && link && !['mailto:', 'tel:'].includes(link.protocol)) setMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (menu.inert || event.key !== 'Escape') return;
@@ -114,6 +136,16 @@ if (menu) {
     toggle.focus();
   }, true);
 }
+
+document.querySelectorAll('[data-language-switch]').forEach(languageLink => {
+  const alternatePage = new URL(languageLink.href);
+  const syncLanguageLink = () => {
+    alternatePage.hash = location.hash;
+    languageLink.href = alternatePage.href;
+  };
+  window.addEventListener('hashchange', syncLanguageLink);
+  syncLanguageLink();
+});
 
 // Start each photo pair only after both local images are available.
 const servicePhotoObserver = 'IntersectionObserver' in window

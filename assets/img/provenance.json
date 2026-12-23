@@ -84,26 +84,6 @@
     "credit": "Maciej Karoń / Unsplash",
     "processing": "WebP compression/resizing only; restrained CSS saturation/contrast for visual continuity. No subjects or photographic geometry altered."
   },
-  "ship-engine.webp": {
-    "source": "https://commons.wikimedia.org/wiki/File:Ship_engine.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ship_engine.jpg",
-    "credit": "Anusha Narayanan / Wikimedia Commons",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "role": "Illustrative marine engine detail; not evidence of Aykop equipment or staff",
-    "generated": false,
-    "processing": "Resized and compressed to WebP; responsive cover cropping and restrained CSS colour treatment. Derivatives distributed under CC BY-SA 4.0."
-  },
-  "ship-engine-640.webp": {
-    "source": "https://commons.wikimedia.org/wiki/File:Ship_engine.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ship_engine.jpg",
-    "credit": "Anusha Narayanan / Wikimedia Commons",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "role": "Illustrative marine engine detail; not evidence of Aykop equipment or staff",
-    "generated": false,
-    "processing": "Resized and compressed to WebP; responsive cover cropping and restrained CSS colour treatment. Derivatives distributed under CC BY-SA 4.0."
-  },
   "services/shipowning.jpeg": {
     "source": "User-supplied photograph",
     "role": "Shipowning and chartering photographs",
