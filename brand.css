@@ -199,9 +199,8 @@ main > #fleet.section > .wrap { height:auto; }
 main > #fleet .fleet-head { margin-bottom:0; }
 main > #company.section { background:#fff; }
 #company h2,#enquiry h2 { color:var(--brand-red); }
-.company-facts dd { font-weight:700; }
 #company .measure + .measure { margin-top:16px; }
-#company .link { display:inline-flex; margin-top:20px; color:var(--brand-red); }
+#company .link { display:inline-flex; align-self:flex-start; margin-top:20px; color:var(--brand-red); }
 
 .contact-page,.corporate { background:#fff; color:var(--brand-black); }
 .contact-banner {
