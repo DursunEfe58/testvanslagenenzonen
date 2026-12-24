@@ -220,7 +220,8 @@ if (contactForm) {
         signal: controller.signal
       });
       if (response.status >= 500) throw new Error('Contact service HTTP ' + response.status);
-      if (response.ok) {
+      const result = response.ok ? await response.json() : null;
+      if (result?.success === true) {
         contactForm.reset();
         status.textContent = labels.accepted;
       } else {
