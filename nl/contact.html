@@ -121,12 +121,11 @@
   </div>
   <div class="wrap contact-message" id="bericht">
     <h2 id="message-heading">Stuur ons een bericht</h2>
-    <form class="enquiry-form" data-contact-form action="https://formsubmit.co/info@slagenzonen.com" method="post" aria-labelledby="message-heading">
-      <input type="hidden" name="_subject" value="Nieuw contactbericht — Van Slagen &amp; Zonen Maritime">
+    <form class="enquiry-form" data-contact-form action="https://formspree.io/f/myejlgpl" method="post" aria-labelledby="message-heading">
       <div class="form-pair">
         <div class="field">
           <label for="contact-name">Naam</label>
-          <input id="contact-name" name="naam" autocomplete="name" maxlength="120" required pattern=".*\S.*">
+          <input id="contact-name" name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*">
         </div>
         <div class="field">
           <label for="contact-email">E-mailadres</label>
@@ -136,18 +135,18 @@
       <div class="form-pair">
         <div class="field">
           <label for="contact-phone">Telefoonnummer (optioneel)</label>
-          <input id="contact-phone" name="telefoonnummer" type="tel" autocomplete="tel" maxlength="40">
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
         </div>
         <div class="field">
           <label for="contact-subject">Onderwerp</label>
-          <input id="contact-subject" name="onderwerp" maxlength="160" required pattern=".*\S.*">
+          <input id="contact-subject" name="subject" maxlength="160" required pattern=".*\S.*">
         </div>
       </div>
       <div class="field">
         <label for="contact-message">Bericht</label>
-        <textarea id="contact-message" name="bericht" rows="6" maxlength="5000" required></textarea>
+        <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
       </div>
-      <p class="form-note">Je bericht gaat via FormSubmit naar info@slagenzonen.com. <a href="privacy.html">Privacy</a></p>
+      <p class="form-note">Formspree bewaart je bericht en stuurt een melding naar info@slagenzonen.com. <a href="privacy.html">Privacy</a></p>
       <button class="btn btn--primary" type="submit">Bericht versturen</button>
       <p class="contact-form-status" role="status" aria-atomic="true"></p>
       <a class="link contact-form-fallback" href="mailto:info@slagenzonen.com" hidden>Mail ons rechtstreeks</a>

@@ -152,22 +152,22 @@ if (contactForm) {
   const messages = {
     en: {
       sending: 'Sending your message…',
-      accepted: 'FormSubmit accepted your message.',
-      rejected: 'FormSubmit did not accept the message. Try again or email us directly.',
+      accepted: 'Your message was received.',
+      rejected: 'The service did not accept your message. Try again or email us directly.',
       unconfirmed: 'We did not receive confirmation. Your message may already have been sent. Check before sending it again.',
       contactDetails: ['Name', 'Email', 'Phone']
     },
     nl: {
       sending: 'Je bericht wordt verstuurd…',
-      accepted: 'FormSubmit heeft je bericht aangenomen.',
-      rejected: 'FormSubmit heeft je bericht geweigerd. Probeer opnieuw of mail ons rechtstreeks.',
+      accepted: 'Je bericht is ontvangen.',
+      rejected: 'De dienst heeft je bericht geweigerd. Probeer opnieuw of mail ons rechtstreeks.',
       unconfirmed: 'We kregen geen bevestiging. Je bericht kan al verstuurd zijn. Controleer dit voordat je het opnieuw verstuurt.',
       contactDetails: ['Naam', 'E-mail', 'Telefoon']
     },
     fr: {
       sending: 'Envoi de votre message…',
-      accepted: 'FormSubmit a accepté votre message.',
-      rejected: 'FormSubmit a refusé le message. Réessayez ou écrivez-nous directement.',
+      accepted: 'Votre message a été reçu.',
+      rejected: 'Le service a refusé votre message. Réessayez ou écrivez-nous directement.',
       unconfirmed: 'Nous n’avons pas reçu de confirmation. Votre message a peut-être déjà été envoyé. Vérifiez avant de le renvoyer.',
       contactDetails: ['Nom', 'E-mail', 'Téléphone']
     }
@@ -177,8 +177,6 @@ if (contactForm) {
   const status = contactForm.querySelector('.contact-form-status');
   const fallback = contactForm.querySelector('.contact-form-fallback');
   const mailto = fallback.href;
-  const endpoint = new URL(contactForm.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
   const fields = contactForm.querySelectorAll('input:not([type="hidden"]), textarea');
 
   function showEmailFallback() {
@@ -206,7 +204,7 @@ if (contactForm) {
     event.preventDefault();
     if (button.disabled) return;
 
-    const data = new URLSearchParams(new FormData(contactForm));
+    const data = new FormData(contactForm);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     button.disabled = true;
@@ -215,15 +213,14 @@ if (contactForm) {
     fallback.hidden = true;
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(contactForm.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data,
         signal: controller.signal
       });
-      if (!response.ok) throw new Error('FormSubmit HTTP ' + response.status);
-      const result = await response.json();
-      if (result.success === true || result.success === 'true') {
+      if (response.status >= 500) throw new Error('Contact service HTTP ' + response.status);
+      if (response.ok) {
         contactForm.reset();
         status.textContent = labels.accepted;
       } else {
