@@ -154,34 +154,59 @@ if (contactForm) {
       sending: 'Sending your message…',
       accepted: 'FormSubmit accepted your message.',
       rejected: 'FormSubmit did not accept the message. Try again or email us directly.',
-      unconfirmed: 'We did not receive confirmation. Your message may already have been sent. You can also email us directly.'
+      unconfirmed: 'We did not receive confirmation. Your message may already have been sent. Check before sending it again.',
+      contactDetails: ['Name', 'Email', 'Phone']
     },
     nl: {
       sending: 'Je bericht wordt verstuurd…',
       accepted: 'FormSubmit heeft je bericht aangenomen.',
       rejected: 'FormSubmit heeft je bericht geweigerd. Probeer opnieuw of mail ons rechtstreeks.',
-      unconfirmed: 'We kregen geen bevestiging. Je bericht kan al verstuurd zijn. Je kunt ons ook rechtstreeks mailen.'
+      unconfirmed: 'We kregen geen bevestiging. Je bericht kan al verstuurd zijn. Controleer dit voordat je het opnieuw verstuurt.',
+      contactDetails: ['Naam', 'E-mail', 'Telefoon']
     },
     fr: {
       sending: 'Envoi de votre message…',
       accepted: 'FormSubmit a accepté votre message.',
       rejected: 'FormSubmit a refusé le message. Réessayez ou écrivez-nous directement.',
-      unconfirmed: 'Nous n’avons pas reçu de confirmation. Votre message a peut-être déjà été envoyé. Vous pouvez aussi nous écrire directement.'
+      unconfirmed: 'Nous n’avons pas reçu de confirmation. Votre message a peut-être déjà été envoyé. Vérifiez avant de le renvoyer.',
+      contactDetails: ['Nom', 'E-mail', 'Téléphone']
     }
   };
   const labels = messages[document.documentElement.lang] ?? messages.en;
   const button = contactForm.querySelector('button[type="submit"]');
   const status = contactForm.querySelector('.contact-form-status');
   const fallback = contactForm.querySelector('.contact-form-fallback');
+  const mailto = fallback.href;
   const endpoint = new URL(contactForm.action);
   endpoint.pathname = '/ajax' + endpoint.pathname;
   const fields = contactForm.querySelectorAll('input:not([type="hidden"]), textarea');
+
+  function showEmailFallback() {
+    const values = ['contact-name', 'contact-email', 'contact-phone'].map(id =>
+      contactForm.querySelector('#' + id).value.trim()
+    );
+    const contactDetails = values.flatMap((value, index) =>
+      value ? [labels.contactDetails[index] + ': ' + value] : []
+    );
+    const subject = contactForm.querySelector('#contact-subject').value.trim();
+    const message = contactForm.querySelector('#contact-message').value;
+    const body = [message, contactDetails.join('\r\n')].filter(Boolean).join('\r\n\r\n');
+    const draft = mailto + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+    // Keep a plain email link when the draft may exceed a mail client's URI limit.
+    fallback.href = draft.length <= 1800 ? draft : mailto;
+    fallback.hidden = false;
+  }
+
+  contactForm.addEventListener('input', () => {
+    if (!fallback.hidden) showEmailFallback();
+  });
 
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
 
-    const data = Object.fromEntries(new FormData(contactForm));
+    const data = new URLSearchParams(new FormData(contactForm));
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     button.disabled = true;
@@ -192,8 +217,8 @@ if (contactForm) {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { Accept: 'application/json' },
+        body: data,
         signal: controller.signal
       });
       if (!response.ok) throw new Error('FormSubmit HTTP ' + response.status);
@@ -203,11 +228,11 @@ if (contactForm) {
         status.textContent = labels.accepted;
       } else {
         status.textContent = labels.rejected;
-        fallback.hidden = false;
+        showEmailFallback();
       }
     } catch {
       status.textContent = labels.unconfirmed;
-      fallback.hidden = false;
+      showEmailFallback();
     } finally {
       clearTimeout(timeout);
       fields.forEach(field => { field.readOnly = false; });
