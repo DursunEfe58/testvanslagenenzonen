@@ -121,7 +121,7 @@
   </div>
   <div class="wrap contact-message" id="bericht">
     <h2 id="message-heading">Send us a message</h2>
-    <form class="enquiry-form" action="https://formsubmit.co/info@slagenzonen.com" method="post" aria-labelledby="message-heading">
+    <form class="enquiry-form" data-contact-form action="https://formsubmit.co/info@slagenzonen.com" method="post" aria-labelledby="message-heading">
       <input type="hidden" name="_subject" value="New contact message — Van Slagen &amp; Zonen Maritime">
       <div class="form-pair">
         <div class="field">
@@ -149,6 +149,8 @@
       </div>
       <p class="form-note">FormSubmit forwards your message to info@slagenzonen.com. <a href="privacy.html">Privacy</a></p>
       <button class="btn btn--primary" type="submit">Send message</button>
+      <p class="contact-form-status" role="status" aria-atomic="true"></p>
+      <a class="link contact-form-fallback" href="mailto:info@slagenzonen.com" hidden>Email us directly</a>
     </form>
   </div>
 </main>

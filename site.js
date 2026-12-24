@@ -147,6 +147,75 @@ document.querySelectorAll('[data-language-switch]').forEach(languageLink => {
   syncLanguageLink();
 });
 
+const contactForm = document.querySelector('[data-contact-form]');
+if (contactForm) {
+  const messages = {
+    en: {
+      sending: 'Sending your message…',
+      accepted: 'FormSubmit accepted your message.',
+      rejected: 'FormSubmit did not accept the message. Try again or email us directly.',
+      unconfirmed: 'We did not receive confirmation. Your message may already have been sent. You can also email us directly.'
+    },
+    nl: {
+      sending: 'Je bericht wordt verstuurd…',
+      accepted: 'FormSubmit heeft je bericht aangenomen.',
+      rejected: 'FormSubmit heeft je bericht geweigerd. Probeer opnieuw of mail ons rechtstreeks.',
+      unconfirmed: 'We kregen geen bevestiging. Je bericht kan al verstuurd zijn. Je kunt ons ook rechtstreeks mailen.'
+    },
+    fr: {
+      sending: 'Envoi de votre message…',
+      accepted: 'FormSubmit a accepté votre message.',
+      rejected: 'FormSubmit a refusé le message. Réessayez ou écrivez-nous directement.',
+      unconfirmed: 'Nous n’avons pas reçu de confirmation. Votre message a peut-être déjà été envoyé. Vous pouvez aussi nous écrire directement.'
+    }
+  };
+  const labels = messages[document.documentElement.lang] ?? messages.en;
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('.contact-form-status');
+  const fallback = contactForm.querySelector('.contact-form-fallback');
+  const endpoint = new URL(contactForm.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const fields = contactForm.querySelectorAll('input:not([type="hidden"]), textarea');
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    const data = Object.fromEntries(new FormData(contactForm));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    button.disabled = true;
+    fields.forEach(field => { field.readOnly = true; });
+    status.textContent = labels.sending;
+    fallback.hidden = true;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('FormSubmit HTTP ' + response.status);
+      const result = await response.json();
+      if (result.success === true || result.success === 'true') {
+        contactForm.reset();
+        status.textContent = labels.accepted;
+      } else {
+        status.textContent = labels.rejected;
+        fallback.hidden = false;
+      }
+    } catch {
+      status.textContent = labels.unconfirmed;
+      fallback.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      fields.forEach(field => { field.readOnly = false; });
+      button.disabled = false;
+    }
+  });
+}
+
 // Start each photo pair only after both local images are available.
 const servicePhotoObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => {

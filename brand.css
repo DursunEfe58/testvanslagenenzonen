@@ -231,6 +231,10 @@ main > #company.section { background:#fff; }
 .contact-message .form-note a { text-decoration:underline; text-underline-offset:3px; }
 .contact-message .btn { align-self:flex-start; background:var(--brand-red); color:#fff; }
 .contact-message .btn:hover { background:var(--brand-black); }
+.contact-message .btn:disabled { opacity:.65; cursor:wait; }
+.contact-form-status:empty { margin-top:-16px; }
+.contact-form-fallback:not([hidden]) { align-self:flex-start; color:var(--brand-red); }
+.contact-form-fallback[hidden] { display:none; }
 @media(max-width:850px) {
  .contact-message { grid-template-columns:minmax(0,1fr); gap:28px; }
 }
